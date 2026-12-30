@@ -135,3 +135,6 @@ url=https://github.com/AdrianArtacho/teach_GroovePizza
 [submodule "Workflow/patching-conventions"]
 	path = Workflow/patching-conventions
 	url = https://github.com/AdrianArtacho/patching-conventions.git
+[submodule "Workflow/DeepLinks"]
+	path = Workflow/DeepLinks
+	url = git@github.com:AdrianArtacho/DeepLinks.git
