@@ -2,6 +2,8 @@
 
 **P**edagogical **R**esearch in **I**nteractive **S**ystems & **M**usic
 
+[**Zur interaktiven Sammlung**](https://adrianartacho.github.io/PRISM/) · [**Browse in English**](https://adrianartacho.github.io/PRISM/?lang=en)
+
 (Tools, Materialien & Experimente für [Computermusik](UE/Computermusik.md), künstlerische Praxis und technologievermitteltes Lernen)
 
 Willkommen bei **PRISM** – einem offenen Meta-Repository für Lehrmaterialien, Werkzeuge, Skripte und künstlerisch-pädagogische Experimente rund um **Computermusik, transmediale Performance und zeitgenössische Musikvermittlung**.
@@ -122,6 +124,14 @@ Jedes Unterprojekt hat (wenn möglich) ein eigenes README mit:
 * Setup
 * didaktischem Kontext
 * Einsatzszenarien
+
+---
+
+### Webkatalog pflegen
+
+Die [Sammlung](https://adrianartacho.github.io/PRISM/) ist eine redaktionelle Auswahl. Für einen neuen Eintrag in `site/index.html` einen Artikel mit passender Gruppe kopieren, beide Sprachfassungen ergänzen und die Links ohne Anmeldung testen. Die Beispieldaten liegen unter `site/assets/examples/`.
+
+Lokal mit `python3 -m http.server --directory site --bind 127.0.0.1` testen. Nach dem Commit auf `main` veröffentlicht `git subtree push --prefix=site origin gh-pages` nur den Inhalt von `site/`. GitHub Pages verwendet den Stammordner von `gh-pages` und benötigt keine Submodule.
 
 ---
 
