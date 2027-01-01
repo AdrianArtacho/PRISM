@@ -1,9 +1,10 @@
 """Render public GitHub submodules into a copy of the static PRISM site."""
+import argparse
 import json
 import re
 import shutil
 import subprocess
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -25,7 +26,7 @@ def github_slug(url):
     return None if slug.split('/')[1] in ('', '.', '..') else slug
 
 
-def submodules():
+def registered_modules():
     """Only use configured submodules with a corresponding gitlink in this checkout."""
     if not Path('.gitmodules').is_file():
         return
@@ -42,18 +43,31 @@ def submodules():
         if entry.get('path') in paths:
             slug = github_slug(entry.get('url', ''))
             if slug:
-                yield slug
+                yield entry['path'], slug
 
 
-def metadata(slug):
+def submodules():
+    return (slug for _, slug in registered_modules())
+
+
+def github_request(endpoint, *options):
     # gh follows repository transfers. Do not fetch or execute submodule code.
-    result = subprocess.run(['gh', 'api', f'repos/{slug}'], capture_output=True, text=True, timeout=30)
+    result = subprocess.run(['gh', 'api', endpoint, *options], capture_output=True, text=True, timeout=30)
     if result.returncode:
         if 'HTTP 404' in result.stderr or 'HTTP 451' in result.stderr:
             return None
         # A failed lookup (e.g. a rate limit) must not publish a partial catalogue.
         raise RuntimeError('GitHub metadata request failed. Retry the catalogue workflow.')
-    return json.loads(result.stdout)
+    return result.stdout
+
+
+def metadata(slug):
+    raw = github_request(f'repos/{slug}')
+    return json.loads(raw) if raw else None
+
+
+def has_preview(name):
+    return github_request(f'repos/{name}/contents/img/gui.png', '--silent') is not None
 
 
 def card(repo, number):
@@ -101,10 +115,13 @@ NUMBER = re.compile(r'(<div class="print"[^>]*>\s*<span>)\d+(</span>)')
 
 
 def render(template, slugs, lookup=metadata):
+    return render_page(template, *public_projects(slugs, lookup))
+
+
+def render_page(template, projects, aliases):
     for marker in (FILTER, CARDS):
         if template.count(marker) != 1:
             raise ValueError(f'Expected exactly one {marker}')
-    projects, aliases = public_projects(slugs, lookup)
     listed = set()
     count = 0
 
@@ -134,12 +151,41 @@ def render(template, slugs, lookup=metadata):
     return template.replace(FILTER, button).replace(CARDS, '\n'.join(cards))
 
 
+def card_descriptions(page, aliases):
+    """Reuse the English copy from custom cards for new README entries."""
+    descriptions = {}
+    for article in ARTICLE.findall(page):
+        source = SOURCE.search(article)
+        summary = re.search(r'<p data-en="([^"]+)"', article)
+        if source and summary:
+            key = aliases.get(source[1].lower().removesuffix('.git'))
+            if key:
+                descriptions[key] = unescape(summary[1])
+    return descriptions
+
+
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--readme', action='store_true', help='Also synchronise README.md')
+    args = parser.parse_args()
     source = Path('site')
     output = Path('dist')
-    page = render((source / 'index.html').read_text(encoding='utf-8'), submodules())
+    modules = list(registered_modules())
+    projects, aliases = public_projects((slug for _, slug in modules), metadata)
+    page = render_page((source / 'index.html').read_text(encoding='utf-8'), projects, aliases)
     shutil.copytree(source, output, dirs_exist_ok=True)
     (output / 'index.html').write_text(page, encoding='utf-8')
     total = page.count('<article ')
     added = page.count('<article data-group="more"')
     print(f'Catalogue ready with {total} resources, {added} automatically added.')
+
+    if args.readme:
+        from readme_catalogue import render_readme
+
+        readme = Path('README.md')
+        original = readme.read_bytes().decode('utf-8')
+        updated = render_readme(original, modules, projects, aliases,
+                                 card_descriptions(page, aliases), has_preview)
+        if updated != original:
+            readme.write_bytes(updated.encode('utf-8'))
+        print(f'README table contains {len(projects)} public projects.')

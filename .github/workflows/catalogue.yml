@@ -22,20 +22,59 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      readme: ${{ steps.table.outputs.readme }}
+      original: ${{ steps.table.outputs.original }}
+      modules: ${{ steps.table.outputs.modules }}
     steps:
       - uses: actions/checkout@v6
         with:
           submodules: false
           persist-credentials: false
       - name: Test catalogue
-        run: python3 -m unittest discover -s scripts -p 'test_catalogue.py'
-      - name: Add public projects
+        run: python3 -m unittest discover -s scripts -p 'test*catalogue*.py'
+      - name: Build the site and README from the same public projects
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/catalogue.py
+        run: python3 scripts/catalogue.py --readme
+      - name: Prepare a README update only when the table changed
+        id: table
+        run: |
+          if ! git diff --quiet -- README.md; then
+            echo "readme=$(base64 -w0 README.md)" >> "$GITHUB_OUTPUT"
+            echo "original=$(git rev-parse HEAD:README.md)" >> "$GITHUB_OUTPUT"
+            echo "modules=$(git ls-tree --format='%(objectname)' HEAD -- .gitmodules)" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+
+  readme:
+    needs: build
+    if: needs.build.outputs.readme != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Commit only the changed README on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BODY: ${{ needs.build.outputs.readme }}
+          ORIGINAL: ${{ needs.build.outputs.original }}
+          MODULES: ${{ needs.build.outputs.modules }}
+        run: |
+          # Skip an obsolete build. The newer registration change schedules its own run.
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/main" \
+            --jq '.tree[] | select(.path == ".gitmodules") | .sha')
+          if [[ "$current" != "$MODULES" ]]; then
+            echo "Submodule registrations changed during the build. Skipping this update."
+            exit 0
+          fi
+          # The Contents API rejects a stale README blob instead of overwriting edits.
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/README.md" \
+            -f branch=main -f sha="$ORIGINAL" -f content="$BODY" \
+            -f message="PRISM: sync the public submodule table" --jq .commit.html_url
 
   deploy:
     needs: build

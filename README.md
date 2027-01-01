@@ -85,10 +85,10 @@ Viele Projekte sind bewusst **roh, offen und erweiterbar** – sie verstehen sic
 | [🕹 StaffHero](https://github.com/AdrianArtacho/teach_staffhero) | Controllable, StaffWars-style visual you can drive from **Python** or **Max/MSP** via **OSC**. | <img src="https://raw.githubusercontent.com/AdrianArtacho/teach_staffhero/HEAD/img/gui.png" width="140" alt="🕹 StaffHero GUI"> |
 | [🕹Animata](https://github.com/AdrianArtacho/teach_animata.git) | 🕹️ Interactive, real-time animation software, designed to create animations, interactive background projections for concerts, theatre and dance performances. | – |
 | [🕹Beatbox](https://github.com/AdrianArtacho/teach_beatbox.git) | Inspired in the sprunki mod of the incredibox | – |
-| [🕹diagonal](https://github.com/AdrianArtacho/teach_diagonal.git) | teach_diagonal | – |
+| [🕹diagonal](https://github.com/AdrianArtacho/teach_diagonal.git) | Follow the illuminated keys to play a melody on screen or on a Launchpad. | – |
 | [🕹DrumMachine](https://github.com/AdrianArtacho/teach_drummachine.git) | Dieses Repository enthält ein Max for Live Device, das es ermöglicht, eine BOSS Drum Machine direkt in ein Ableton Live Set zu integrieren und zentral vom Computer aus zu steuern. Tempo, Synchronisation und ausgewählte Parameter können aus Ableton heraus gesetzt werden, sodass Musiker:innen nahtlos in laufende Performances einsteigen und sich in ein bestehendes musikalisches Gefüge einklinken können. | <img src="https://raw.githubusercontent.com/AdrianArtacho/teach_drummachine/HEAD/img/gui.png" width="140" alt="🕹DrumMachine GUI"> |
 | [🕹GroovePizza](https://github.com/AdrianArtacho/teach_GroovePizza) | Run GroovePizza locally | <img src="https://raw.githubusercontent.com/AdrianArtacho/teach_GroovePizza/HEAD/img/gui.png" width="140" alt="🕹GroovePizza GUI"> |
-| [🕹HearingTests](https://github.com/AdrianArtacho/teach_gehoertest.git) | https://AdrianArtacho.github.io/teach_gehoertest/ | <img src="https://raw.githubusercontent.com/AdrianArtacho/teach_gehoertest/HEAD/img/gui.png" width="140" alt="🕹HearingTests GUI"> |
+| [🕹HearingTests](https://github.com/AdrianArtacho/teach_gehoertest.git) | [GehörBlatt](https://muk-labs.github.io/GehoerBlatt/) generates ear training worksheets with answer keys. | <img src="https://raw.githubusercontent.com/MUK-Labs/GehoerBlatt/HEAD/img/gui.png" width="140" alt="🕹HearingTests GUI"> |
 | [🕹Interactive](https://github.com/AdrianArtacho/teach_excerpts.git) | This app displays a piano roll, score (via OSMD), and an interactive keyboard. | <img src="https://raw.githubusercontent.com/AdrianArtacho/teach_excerpts/HEAD/img/gui.png" width="140" alt="🕹Interactive GUI"> |
 | [🕹Numeric](https://github.com/AdrianArtacho/teach_numeric.git) | This project renders an **interactive piano keyboard** based on a given MusicXML file. | <img src="https://raw.githubusercontent.com/AdrianArtacho/teach_numeric/HEAD/img/gui.png" width="140" alt="🕹Numeric GUI"> |
 | [🕹SHOWING](https://github.com/AdrianArtacho/SHOWING.git) | *A browser-based action-score player for distributed performance* | <img src="https://raw.githubusercontent.com/AdrianArtacho/SHOWING/HEAD/img/gui.png" width="140" alt="🕹SHOWING GUI"> |
@@ -124,15 +124,17 @@ Jedes Unterprojekt hat (wenn möglich) ein eigenes README mit:
 
 ---
 
-### Webkatalog pflegen
+### Webkatalog und Tabelle pflegen
 
 Die [Sammlung](https://adrianartacho.github.io/PRISM/) aktualisiert sich mit jeder Änderung an `.gitmodules` auf `main`. Neue öffentliche GitHub-Submodule erscheinen unter „Weitere Projekte“ mit Name, Beschreibung und Link. Die Suche erfasst auch die GitHub-Themen.
+
+Die Tabelle oben folgt derselben Auswahl öffentlicher Submodule. Der Workflow aktualisiert nur den Abschnitt zwischen den beiden `SUBMODULE_TABLE`-Markierungen und speichert Änderungen an `README.md` in einem eigenen Commit. Bei neuen Projekten übernimmt er den englischen Kartentext oder die GitHub-Beschreibung und, falls vorhanden, das Vorschaubild `img/gui.png`. Beschreibungen und Vorschaubilder kannst du direkt in der Tabelle bearbeiten. Sie bleiben bei weiteren Aktualisierungen erhalten, solange das Projekt gelistet ist.
 
 Für eine eigene Karte mit zweisprachigem Text und Demolink in `site/index.html` einen Artikel kopieren und den Link zum jeweiligen GitHub-Repository setzen, etwa `https://github.com/AdrianArtacho/SHOWING`. Dieser Link ordnet die Karte dem Submodul zu. Sie ersetzt die automatisch erzeugte Karte.
 
 Entfernst du ein Submodul, verschwindet auch seine eigene Karte von der Website. Die Vorlage bleibt in `site/index.html` erhalten. Sobald du dasselbe öffentliche Repository wieder als Submodul aufnimmst, erscheint die Karte erneut. Materialien mit direktem Dateilink wie `UE/Computermusik.md` bleiben unabhängig von den Submodulen sichtbar.
 
-Der [GitHub-Workflow](https://github.com/AdrianArtacho/PRISM/actions/workflows/catalogue.yml) startet auch bei Änderungen an der Website, am Generator und am Workflow selbst. Bei einer späteren Freigabe auf GitHub genügt „Run workflow“ auf `main`. Es gibt keinen Zeitplan. Für eine lokale Vorschau mit angemeldeter GitHub CLI im Hauptverzeichnis `python3 scripts/catalogue.py` ausführen und `dist/` über `python3 -m http.server --directory dist --bind 127.0.0.1` öffnen. Die Beispieltabellen liegen in `site/assets/examples/`.
+Der [GitHub-Workflow](https://github.com/AdrianArtacho/PRISM/actions/workflows/catalogue.yml) startet auch bei Änderungen an der Website, am Generator und am Workflow selbst. Bei einer späteren Freigabe auf GitHub genügt „Run workflow“ auf `main`. Es gibt keinen Zeitplan. Für eine lokale Vorschau mit angemeldeter GitHub CLI im Hauptverzeichnis `python3 scripts/catalogue.py` ausführen und `dist/` über `python3 -m http.server --directory dist --bind 127.0.0.1` öffnen. Mit `python3 scripts/catalogue.py --readme` lässt sich auch die Tabelle lokal aktualisieren. Die Beispieltabellen liegen in `site/assets/examples/`.
 
 ---
 
