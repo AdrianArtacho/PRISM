@@ -81,7 +81,6 @@ Viele Projekte sind bewusst **roh, offen und erweiterbar** – sie verstehen sic
 | Name | Description | Preview |
 | --- | --- | :---: |
 | [💻DPI](https://github.com/AdrianArtacho/dpi_calculator.git) | --- | – |
-| [💻KeyboardShortcuts](https://github.com/AdrianArtacho/karabiner.git) | This repository contains a **Karabiner-Elements complex modification** that adds an **additional keyboard shortcut** for an existing Ableton Live command. | – |
 | [💻PureData](https://github.com/AdrianArtacho/teach_puredata.git) | These are some patches and ressources to teach PD. | – |
 | [💻UrlDistribute](https://github.com/AdrianArtacho/url_distribute.git) | Distributes visitors across a set of urls. | – |
 | [💻UrlEncode](https://github.com/AdrianArtacho/UrlEncode.git) | A tiny, client-side utility that converts a URL into its **URL-encoded** form using `encodeURIComponent`. | – |

@@ -53,9 +53,6 @@ url=https://github.com/AdrianArtacho/teach_GroovePizza
 [submodule "Ressources/🕹DrumMachine"]
 	path = Ressources/🕹DrumMachine
 	url = https://github.com/AdrianArtacho/teach_drummachine.git
-[submodule "Coding/💻KeyboardShortcuts"]
-	path = Workflow/KeyboardShortcuts
-	url = https://github.com/AdrianArtacho/karabiner.git
 [submodule "Ressources/🕹Stationen"]
 	path = Ressources/🕹Stationen
 	url = https://github.com/AdrianArtacho/teach_Stationen.git
@@ -105,36 +102,6 @@ url=https://github.com/AdrianArtacho/teach_GroovePizza
 [submodule "Ressources/🕹Launchpad"]
 	path = Ressources/🕹Launchpad
 	url = https://github.com/AdrianArtacho/launchpad.git
-[submodule "Workflow/TrelloActivity"]
-	path = Workflow/TrelloActivity
-	url = https://github.com/AdrianArtacho/TrelloActivity.git
-[submodule "Workflow/Protocols"]
-	path = Workflow/Protocols
-	url = https://github.com/AdrianArtacho/PROTOCOLS.git
-[submodule "Workflow/SourcetreeActions"]
-	path = Workflow/SourcetreeActions
-	url = https://github.com/AdrianArtacho/SourcetreeActions.git
 [submodule "Ressources/🕹️ClassLog"]
 	path = Ressources/🕹️ClassLog
 	url = git@github.com:AdrianArtacho/ClassLog.git
-[submodule "Workflow/m4l-folder-sync"]
-	path = Workflow/m4l-folder-sync
-	url = git@github.com:AdrianArtacho/m4l-folder-sync.git
-[submodule "Workflow/pdf_preflight"]
-	path = Workflow/pdf_preflight
-	url = git@github.com:AdrianArtacho/pdf_preflight.git
-[submodule "Workflow/LaTeX"]
-	path = Workflow/LaTeX
-	url = https://github.com/AdrianArtacho/LaTeX.git
-[submodule "Workflow/Classroom"]
-	path = Workflow/Classroom
-	url = https://github.com/AdrianArtacho/digital_classroom.git
-[submodule "Workflow/mechanography"]
-	path = Workflow/mechanography
-	url = git@github.com:AdrianArtacho/mechanography.git
-[submodule "Workflow/patching-conventions"]
-	path = Workflow/patching-conventions
-	url = https://github.com/AdrianArtacho/patching-conventions.git
-[submodule "Workflow/DeepLinks"]
-	path = Workflow/DeepLinks
-	url = git@github.com:AdrianArtacho/DeepLinks.git
