@@ -77,27 +77,57 @@ def card(repo, number):
         </article>'''
 
 
-def render(template, slugs, lookup=metadata):
-    for marker in (FILTER, CARDS):
-        if template.count(marker) != 1:
-            raise ValueError(f'Expected exactly one {marker}')
-    # A hand-written link to the source repository takes precedence over a generic card.
-    listed = {s.lower() for s in re.findall(rf'href="https://github\.com/({SLUG})/?"', template)}
-    count = template.count('<article ')
-    cards = []
+def public_projects(slugs, lookup):
+    """Match both the registered URL and the current GitHub name after a transfer."""
+    projects, aliases = {}, {}
     for slug in dict.fromkeys(slugs):
-        if slug.lower() in listed:
-            continue
         repo = lookup(slug)
         if not repo or repo.get('visibility') != 'public' or repo.get('private') is not False:
             continue
         name = repo['full_name']
         if not re.fullmatch(SLUG, name):
             raise ValueError('Invalid GitHub repository name')
-        if name.lower() in listed:
-            continue
-        listed.update((name.lower(), slug.lower()))
-        cards.append(card(repo, count + len(cards) + 1))
+        key = name.lower()
+        projects[key] = repo
+        aliases[slug.lower()] = aliases[key] = key
+    return projects, aliases
+
+
+# The template uses one non-nested article per resource. Only a repository-root
+# link binds a card to a submodule. Links to files in PRISM are standalone.
+ARTICLE = re.compile(r'<article\b.*?</article>', re.DOTALL)
+SOURCE = re.compile(rf'''\bhref\s*=\s*["']https://github\.com/({SLUG})/?(?:[?#][^"']*)?["']''', re.I)
+NUMBER = re.compile(r'(<div class="print"[^>]*>\s*<span>)\d+(</span>)')
+
+
+def render(template, slugs, lookup=metadata):
+    for marker in (FILTER, CARDS):
+        if template.count(marker) != 1:
+            raise ValueError(f'Expected exactly one {marker}')
+    projects, aliases = public_projects(slugs, lookup)
+    listed = set()
+    count = 0
+
+    def custom_card(match):
+        nonlocal count
+        article = match.group()
+        source = SOURCE.search(article)
+        if source:
+            slug = source[1].lower().removesuffix('.git')
+            key = aliases.get(slug)
+            if key is None or key in listed:
+                return ''
+            listed.add(key)
+        count += 1
+        return NUMBER.sub(rf'\g<1>{count:02}\g<2>', article, count=1)
+
+    # Keep custom artwork, translations and demo links in the template so that
+    # re-registering a project restores its original card on the next build.
+    template = ARTICLE.sub(custom_card, template)
+    cards = []
+    for key, repo in projects.items():
+        if key not in listed:
+            cards.append(card(repo, count + len(cards) + 1))
 
     button = ('<button type="button" data-group="more" aria-pressed="false" '
               'data-en="More projects">Weitere Projekte</button>') if cards else ''

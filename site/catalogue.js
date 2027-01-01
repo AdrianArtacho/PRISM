@@ -1,6 +1,5 @@
 const one = selector => document.querySelector(selector);
 const all = selector => Array.from(document.querySelectorAll(selector));
-const groups = all('.filters button');
 const languages = all('.lang button');
 const input = one('input[type="search"]');
 const searchText = text => text.toLowerCase().normalize('NFD')
@@ -10,6 +9,14 @@ const translations = all('[data-en]').map(el => ({ el, de: el.textContent, en: e
 const cards = all('article').map(el => {
   const english = Array.from(el.querySelectorAll('[data-en]'), node => node.dataset.en);
   return { el, index: searchText([el.textContent, el.dataset.tags, ...english].join(' ')) };
+});
+
+// A removed project may have been the last member of a filter.
+const groups = all('.filters button').filter(button => {
+  const group = button.dataset.group;
+  if (group === 'all' || cards.some(({ el }) => el.dataset.group === group)) return true;
+  button.remove();
+  return false;
 });
 
 const params = new URLSearchParams(location.search);

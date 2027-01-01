@@ -126,9 +126,11 @@ Jedes Unterprojekt hat (wenn möglich) ein eigenes README mit:
 
 ### Webkatalog pflegen
 
-Die [Sammlung](https://adrianartacho.github.io/PRISM/) aktualisiert sich automatisch, sobald ein neues öffentliches GitHub-Submodul zusammen mit der geänderten `.gitmodules` auf `main` landet. Unter „Weitere Projekte“ erscheinen der Name, die öffentliche GitHub-Beschreibung und der Link zum Repository. Die Suche erfasst auch die GitHub-Themen. Private oder nicht erreichbare Projekte erhalten keinen automatischen Eintrag.
+Die [Sammlung](https://adrianartacho.github.io/PRISM/) aktualisiert sich mit jeder Änderung an `.gitmodules` auf `main`. Neue öffentliche GitHub-Submodule erscheinen unter „Weitere Projekte“ mit Name, Beschreibung und Link. Die Suche erfasst auch die GitHub-Themen.
 
-Für einen eigenen Eintrag mit zweisprachigem Text und direktem Demolink in `site/index.html` einen Artikel kopieren und den GitHub-Link zum Quellcode beibehalten. Dieser Artikel hat Vorrang. Beim Entfernen eines Submoduls verschwindet sein automatisch erzeugter Eintrag. Redaktionelle Artikel bleiben unabhängig davon erhalten.
+Für eine eigene Karte mit zweisprachigem Text und Demolink in `site/index.html` einen Artikel kopieren und den Link zum jeweiligen GitHub-Repository setzen, etwa `https://github.com/AdrianArtacho/SHOWING`. Dieser Link ordnet die Karte dem Submodul zu. Sie ersetzt die automatisch erzeugte Karte.
+
+Entfernst du ein Submodul, verschwindet auch seine eigene Karte von der Website. Die Vorlage bleibt in `site/index.html` erhalten. Sobald du dasselbe öffentliche Repository wieder als Submodul aufnimmst, erscheint die Karte erneut. Materialien mit direktem Dateilink wie `UE/Computermusik.md` bleiben unabhängig von den Submodulen sichtbar.
 
 Der [GitHub-Workflow](https://github.com/AdrianArtacho/PRISM/actions/workflows/catalogue.yml) startet auch bei Änderungen an der Website, am Generator und am Workflow selbst. Bei einer späteren Freigabe auf GitHub genügt „Run workflow“ auf `main`. Es gibt keinen Zeitplan. Für eine lokale Vorschau mit angemeldeter GitHub CLI im Hauptverzeichnis `python3 scripts/catalogue.py` ausführen und `dist/` über `python3 -m http.server --directory dist --bind 127.0.0.1` öffnen. Die Beispieltabellen liegen in `site/assets/examples/`.
 

@@ -58,6 +58,41 @@ class CatalogueTests(unittest.TestCase):
         text = render(original + FILTER + CARDS, ['Org/Old', 'Org/New'], lambda _: public('org/new'))
         self.assertEqual(text, original)
 
+    def test_removal_and_restoration_keep_custom_content(self):
+        custom = ('<article data-group="play"><div class="print"><span>01</span></div>'
+                  '<a href="https://example.org/play">Demo</a>'
+                  '<a class="source" href="https://github.com/Test/Play">GitHub</a></article>')
+        guide = ('<article data-group="teach"><div class="print"><span>02</span></div>'
+                 '<a href="https://github.com/AdrianArtacho/PRISM/blob/main/UE/Computermusik.md">'
+                 'Computermusik</a></article>')
+        template = FILTER + custom + guide + CARDS
+        before = render(template, ['Test/Play', 'Test/Other'], public)
+        self.assertIn(custom + guide, before)
+        self.assertIn('>03</span>', before)
+        removed = render(template, ['Test/Other'], public)
+        self.assertNotIn('Test/Play', removed)
+        self.assertNotIn('example.org/play', removed)
+        self.assertIn(guide.replace('02', '01'), removed)
+        self.assertIn('>02</span>', removed)
+        self.assertNotIn('>03</span>', removed)
+        self.assertEqual(render(template, [], public), guide.replace('02', '01'))
+        self.assertEqual(render(template, ['Test/Other', 'Test/Play'], public), before)
+
+    def test_custom_card_requires_a_public_module(self):
+        template = FILTER + '<article><a href="https://github.com/Org/Tool">Tool</a></article>' + CARDS
+        for repo in [None, dict(public('Org/Tool'), private=True), {'private': False}]:
+            self.assertEqual(render(template, ['Org/Tool'], lambda _: repo), '')
+
+    def test_transfer_matches_either_source_url_and_excludes_unrelated_links(self):
+        for path in ('Old/Name.git', 'new/tool/', 'New/Tool#readme'):
+            custom = f'<article><a href="https://github.com/{path}">Demo</a></article>'
+            template = '<header><a href="https://github.com/Org/Other">Other</a></header>' + custom
+            text = render(template + FILTER + CARDS, ['Old/Name', 'Org/Other'],
+                          lambda slug: public('New/Tool' if slug == 'Old/Name' else slug))
+            self.assertIn(custom, text)
+            self.assertEqual(text.count('<article'), 2)
+            self.assertIn('data-tags="Org/Other"', text)
+
     @patch('catalogue.subprocess.run')
     def test_api_errors(self, request):
         request.return_value = subprocess.CompletedProcess([], 1, stderr='gh: Not Found (HTTP 404)')
