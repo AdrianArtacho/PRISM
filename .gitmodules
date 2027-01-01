@@ -38,9 +38,6 @@ url=https://github.com/AdrianArtacho/teach_GroovePizza
 [submodule "Coding/💻UrlDistribute"]
 	path = Coding/💻UrlDistribute
 	url = https://github.com/AdrianArtacho/url_distribute.git
-[submodule "Coding/💻DPI"]
-	path = Coding/💻DPI
-	url = https://github.com/AdrianArtacho/dpi_calculator.git
 [submodule "Ressources/🕹Timekeeper"]
 	path = Ressources/🕹Timekeeper
 	url = https://github.com/AdrianArtacho/teach_timekeep.git
@@ -56,9 +53,6 @@ url=https://github.com/AdrianArtacho/teach_GroovePizza
 [submodule "Ressources/🕹Stationen"]
 	path = Ressources/🕹Stationen
 	url = https://github.com/AdrianArtacho/teach_Stationen.git
-[submodule "Coding/💻UrlEncode"]
-	path = Coding/💻UrlEncode
-	url = https://github.com/AdrianArtacho/UrlEncode.git
 [submodule "Ressources/🕹Sidebrain"]
 	path = Ressources/🕹Sidebrain
 	url = https://github.com/AdrianArtacho/sidebrain-app.git

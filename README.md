@@ -80,10 +80,8 @@ Viele Projekte sind bewusst **roh, offen und erweiterbar** – sie verstehen sic
 <!-- BEGIN: SUBMODULE_TABLE -->
 | Name | Description | Preview |
 | --- | --- | :---: |
-| [💻DPI](https://github.com/AdrianArtacho/dpi_calculator.git) | --- | – |
 | [💻PureData](https://github.com/AdrianArtacho/teach_puredata.git) | These are some patches and ressources to teach PD. | – |
 | [💻UrlDistribute](https://github.com/AdrianArtacho/url_distribute.git) | Distributes visitors across a set of urls. | – |
-| [💻UrlEncode](https://github.com/AdrianArtacho/UrlEncode.git) | A tiny, client-side utility that converts a URL into its **URL-encoded** form using `encodeURIComponent`. | – |
 | [🕹 StaffHero](https://github.com/AdrianArtacho/teach_staffhero) | Controllable, StaffWars-style visual you can drive from **Python** or **Max/MSP** via **OSC**. | <img src="https://raw.githubusercontent.com/AdrianArtacho/teach_staffhero/HEAD/img/gui.png" width="140" alt="🕹 StaffHero GUI"> |
 | [🕹Animata](https://github.com/AdrianArtacho/teach_animata.git) | 🕹️ Interactive, real-time animation software, designed to create animations, interactive background projections for concerts, theatre and dance performances. | – |
 | [🕹Beatbox](https://github.com/AdrianArtacho/teach_beatbox.git) | Inspired in the sprunki mod of the incredibox | – |
