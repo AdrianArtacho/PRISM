@@ -1,0 +1,53 @@
+name: PRISM catalogue
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .gitmodules
+      - site/**
+      - scripts/*catalogue*.py
+      - .github/workflows/catalogue.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prism-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: false
+          persist-credentials: false
+      - name: Test catalogue
+        run: python3 -m unittest discover -s scripts -p 'test_catalogue.py'
+      - name: Add public projects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/catalogue.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish catalogue
+        id: deploy
+        uses: actions/deploy-pages@v4

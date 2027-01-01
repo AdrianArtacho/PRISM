@@ -128,9 +128,11 @@ Jedes Unterprojekt hat (wenn möglich) ein eigenes README mit:
 
 ### Webkatalog pflegen
 
-Die [Sammlung](https://adrianartacho.github.io/PRISM/) ist eine redaktionelle Auswahl. Für einen neuen Eintrag in `site/index.html` einen Artikel mit passender Gruppe kopieren, beide Sprachfassungen ergänzen und die Links ohne Anmeldung testen. Die Beispieldaten liegen unter `site/assets/examples/`.
+Die [Sammlung](https://adrianartacho.github.io/PRISM/) aktualisiert sich automatisch, sobald ein neues öffentliches GitHub-Submodul zusammen mit der geänderten `.gitmodules` auf `main` landet. Unter „Weitere Projekte“ erscheinen der Name, die öffentliche GitHub-Beschreibung und der Link zum Repository. Die Suche erfasst auch die GitHub-Themen. Private oder nicht erreichbare Projekte erhalten keinen automatischen Eintrag.
 
-Lokal mit `python3 -m http.server --directory site --bind 127.0.0.1` testen. Nach dem Commit auf `main` veröffentlicht `git subtree push --prefix=site origin gh-pages` nur den Inhalt von `site/`. GitHub Pages verwendet den Stammordner von `gh-pages` und benötigt keine Submodule.
+Für einen eigenen Eintrag mit zweisprachigem Text und direktem Demolink in `site/index.html` einen Artikel kopieren und den GitHub-Link zum Quellcode beibehalten. Dieser Artikel hat Vorrang. Beim Entfernen eines Submoduls verschwindet sein automatisch erzeugter Eintrag. Redaktionelle Artikel bleiben unabhängig davon erhalten.
+
+Der [GitHub-Workflow](https://github.com/AdrianArtacho/PRISM/actions/workflows/catalogue.yml) startet auch bei Änderungen an der Website, am Generator und am Workflow selbst. Bei einer späteren Freigabe auf GitHub genügt „Run workflow“ auf `main`. Es gibt keinen Zeitplan. Für eine lokale Vorschau mit angemeldeter GitHub CLI im Hauptverzeichnis `python3 scripts/catalogue.py` ausführen und `dist/` über `python3 -m http.server --directory dist --bind 127.0.0.1` öffnen. Die Beispieltabellen liegen in `site/assets/examples/`.
 
 ---
 

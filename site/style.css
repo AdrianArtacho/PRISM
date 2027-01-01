@@ -69,6 +69,8 @@ h2 { font-size: clamp(32px, 3vw, 44px); letter-spacing: -.055em; line-height: 1.
 [data-group="perform"] { --colour: #ffce42 }
 [data-group="teach"] { --colour: #53cba4 }
 [data-group="make"] { --colour: #c699f5 }
+[data-group="more"] { --colour: #68ccdf }
+article[data-group="more"] .meta span { overflow-wrap: anywhere }
 .filters button:not([data-group="all"])::before {
   content: "";
   background: var(--colour);
