@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRISM — Musik unterrichten und spielen · Adrián Artacho</title>
+  <meta name="description" content="Interaktive Werkzeuge, Spiele und Materialien für Musikunterricht, Probe und Performance. Eine offene Sammlung von Adrián Artacho.">
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalogue.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M5 5H19V19" stroke="currentColor" stroke-width="2" fill="none"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.1.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.3c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#collection" data-en="Skip to resources">Zur Sammlung</a>
+  <header>
+    <a class="signature" href="https://www.artacho.at/"><img src="assets/mark.svg" alt="" width="32" height="28">Adrián Artacho</a>
+    <nav>
+      <a class="code" href="https://www.artacho.at/code/">CODE <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="git" href="https://github.com/AdrianArtacho/PRISM" aria-label="PRISM on GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
+      <span class="lang" hidden>
+        <button type="button" lang="de" aria-label="Deutsch" aria-pressed="true">DE</button>
+        <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>PRISM</h1>
+        <p class="expanded" lang="en">Pedagogical Research in Interactive Systems &amp; Music</p>
+        <p class="intro" data-en="Tools, games and scores for music lessons, rehearsals and performances.">Tools, Spiele und Partituren für den Musikunterricht, die Probe und die Bühne.</p>
+      </div>
+      <img class="prism" src="assets/prism.svg" width="720" height="344" alt="">
+    </div>
+    <section id="collection" aria-labelledby="heading">
+      <div class="row">
+        <h2 id="heading"><span data-en="Collection">Sammlung</span> <span id="count" aria-live="polite" aria-atomic="true"></span></h2>
+        <label class="search" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></g></svg>
+          <input type="search" placeholder="Sammlung durchsuchen" aria-label="Sammlung durchsuchen">
+        </label>
+      </div>
+      <div class="filters" hidden>
+        <button type="button" data-group="all" aria-pressed="true" data-en="All">Alle</button>
+        <button type="button" data-group="listen" aria-pressed="false" data-en="Listen &amp; read">Hören &amp; Lesen</button>
+        <button type="button" data-group="play" aria-pressed="false" data-en="Play">Spielen</button>
+        <button type="button" data-group="perform" aria-pressed="false">Performance</button>
+        <button type="button" data-group="teach" aria-pressed="false" data-en="Teaching">Unterricht</button>
+        <button type="button" data-group="make" aria-pressed="false" data-en="Utilities">Hilfsmittel</button>
+      </div>
+      <div id="grid">
+        <article data-group="listen" data-tags="teach_circle harmony harmonielehre tonarten">
+          <div class="print" aria-hidden="true">
+            <span>01</span><svg><use href="assets/figures.svg#circle"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/teach_circle/"><span data-en="Circle of Fifths">Quintenzirkel</span><svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Play a chord on a MIDI keyboard and see where it sits on the circle of fifths.">Spiele einen Akkord auf dem MIDI-Keyboard und sieh, wo er im Quintenzirkel liegt.</p>
+            <div class="meta"><span data-en="Web app">Web-App</span><a class="source" href="https://github.com/AdrianArtacho/teach_circle"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="play" data-tags="teach_diagonal piano klavier midi diamond">
+          <div class="print" aria-hidden="true">
+            <span>02</span><svg><use href="assets/figures.svg#diagonal"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/teach_diagonal/">Diagonal<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Follow the illuminated keys to play a melody on screen or on a Launchpad.">Folge den leuchtenden Tasten und spiele eine Melodie am Bildschirm oder auf dem Launchpad.</p>
+            <div class="meta"><span data-en="Web app">Web-App</span><a class="source" href="https://github.com/AdrianArtacho/teach_diagonal"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="perform" data-tags="SHOWING csv action score smartphone">
+          <div class="print" aria-hidden="true">
+            <span>03</span><svg><use href="assets/figures.svg#score"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/SHOWING/?csv=https%3A%2F%2Fadrianartacho.github.io%2FPRISM%2Fassets%2Fexamples%2Fshowing.csv">SHOWING<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Share a score across phones. Each performer gets a separate sequence of timed cues.">Verteile eine Aktionspartitur auf mehrere Handys. Jede Stimme erhält eigene Einsätze.</p>
+            <div class="meta"><span data-en="Web app · Demo">Web-App · Beispiel</span><a class="source" href="https://github.com/AdrianArtacho/SHOWING"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="teach" data-tags="GehoerBlatt intervalle gehörtest hearing tests">
+          <div class="print" aria-hidden="true">
+            <span>04</span><svg><use href="assets/figures.svg#sheet"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://muk-labs.github.io/GehoerBlatt/">GehörBlatt<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Make ear training worksheets with separate answer keys in PDF and MusicXML.">Erstelle Arbeitsblätter für Gehörbildung mit separaten Lösungen als PDF und MusicXML.</p>
+            <div class="meta"><span data-en="Web app">Web-App</span><a class="source" href="https://github.com/MUK-Labs/GehoerBlatt"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="play" data-tags="teach_drumset rhythm percussion rhythmus">
+          <div class="print" aria-hidden="true">
+            <span>05</span><svg><use href="assets/figures.svg#drums"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/teach_drumset/drumset.html">Virtual Drumset<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Play the drums with your computer keyboard and switch between three sound sets.">Spiele Schlagzeug mit der Computertastatur und wechsle zwischen drei Klangsets.</p>
+            <div class="meta"><span data-en="Web app">Web-App</span><a class="source" href="https://github.com/AdrianArtacho/teach_drumset"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="listen" data-tags="MusikText musicxml lyrics gesang">
+          <div class="print" aria-hidden="true">
+            <span>06</span><svg><use href="assets/figures.svg#lyrics"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/MusikText/?file=MyBoat9.musicxml&amp;tempo=200&amp;bg=classroom.jpg">MusikText<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Sing along as the words light up syllable by syllable in time with the melody.">Sing mit, während der Liedtext Silbe für Silbe zur Melodie aufleuchtet.</p>
+            <div class="meta"><span data-en="Web app · Demo">Web-App · Beispiel</span><a class="source" href="https://github.com/AdrianArtacho/MusikText"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="perform" data-tags="launchpad audio rack">
+          <div class="print" aria-hidden="true">
+            <span>07</span><svg><use href="assets/figures.svg#wave"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/launchpad/?title=Tuishi%20Pamoja&amp;folder=pamoja">Launchpad<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Trigger sounds from a grid of pads and share a whole sample collection with one link.">Spiele Klangbeispiele über Pads ab und teile eine ganze Sample-Sammlung mit einem Link.</p>
+            <div class="meta"><span data-en="Web app · Demo">Web-App · Beispiel</span><a class="source" href="https://github.com/AdrianArtacho/launchpad"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="teach" data-tags="sidebrain-app csv">
+          <div class="print" aria-hidden="true">
+            <span>08</span><svg><use href="assets/figures.svg#cards"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/sidebrain-app/?csv=https%3A%2F%2Fadrianartacho.github.io%2FPRISM%2Fassets%2Fexamples%2Fcards.csv">Sidebrain<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Practise with flashcards built from a spreadsheet of questions, pictures and answers.">Übe mit digitalen Karteikarten. Eine Tabelle liefert die Fragen, Bilder und Antworten.</p>
+            <div class="meta"><span data-en="Web app · Demo">Web-App · Beispiel</span><a class="source" href="https://github.com/AdrianArtacho/sidebrain-app"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="listen" data-tags="teach_excerpts musicxml midi">
+          <div class="print" aria-hidden="true">
+            <span>09</span><svg><use href="assets/figures.svg#roll"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/teach_excerpts/?xml=./scores/alors0.musicxml&amp;title=Alors%20On%20Danse"><span data-en="Interactive Excerpts">Interaktive Noten</span><svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Follow the same melody on a score, a keyboard and a piano roll as it plays.">Verfolge dieselbe Melodie im Notenbild, auf der Klaviatur und in der Pianorolle.</p>
+            <div class="meta"><span data-en="Web app · Demo">Web-App · Beispiel</span><a class="source" href="https://github.com/AdrianArtacho/teach_excerpts"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="play" data-tags="teach_ListQuiz csv song bingo">
+          <div class="print" aria-hidden="true">
+            <span>10</span><svg><use href="assets/figures.svg#bingo"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/teach_ListQuiz/">ListQuiz<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Turn a playlist into bingo cards. Who can recognise a whole row of songs first?">Verwandle eine Playlist in Bingokarten. Wer erkennt zuerst eine ganze Reihe von Stücken?</p>
+            <div class="meta"><span data-en="Web app">Web-App</span><a class="source" href="https://github.com/AdrianArtacho/teach_ListQuiz"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="perform" data-tags="teach_timekeep time workshop timer zeit csv">
+          <div class="print" aria-hidden="true">
+            <span>11</span><svg><use href="assets/figures.svg#clock"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/teach_timekeep/">Timekeeper<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Set the pace of a rehearsal with a large clock, colour changes and optional chimes.">Plane die Abschnitte einer Probe mit einer großen Uhr, Farbwechseln und Tonsignalen.</p>
+            <div class="meta"><span data-en="Web app">Web-App</span><a class="source" href="https://github.com/AdrianArtacho/teach_timekeep"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="teach" data-tags="teach_Stationen csv">
+          <div class="print" aria-hidden="true">
+            <span>12</span><svg><use href="assets/figures.svg#station"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/teach_Stationen/?csv=https%3A%2F%2Fadrianartacho.github.io%2FPRISM%2Fassets%2Fexamples%2Fstationen.csv">Stationen<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Place hotspots on an image to reveal tasks, hints or links when students tap them.">Setze anklickbare Punkte auf ein Bild und hinterlege dort Aufgaben, Hinweise oder Links.</p>
+            <div class="meta"><span data-en="Web app · Demo">Web-App · Beispiel</span><a class="source" href="https://github.com/AdrianArtacho/teach_Stationen"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="listen" data-tags="teach_numeric piano klavier">
+          <div class="print" aria-hidden="true">
+            <span>13</span><svg><use href="assets/figures.svg#keyboard"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/teach_numeric/">Numeric<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Load a MusicXML file to number the keys in the order the notes occur.">Lade eine MusicXML-Datei und sieh auf der Klaviatur, in welcher Reihenfolge die Töne vorkommen.</p>
+            <div class="meta"><span data-en="Web app">Web-App</span><a class="source" href="https://github.com/AdrianArtacho/teach_numeric"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="perform" data-tags="voting_results csv voting results">
+          <div class="print" aria-hidden="true">
+            <span>14</span><svg><use href="assets/figures.svg#vote"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/voting_results/?csv=https%3A%2F%2Fadrianartacho.github.io%2FPRISM%2Fassets%2Fexamples%2Fvotes.csv&amp;title=Demo&amp;refresh=60">SHOWING Votes<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Project the results of an audience vote as the performance unfolds.">Zeige die Ergebnisse einer Publikumsabstimmung während der Aufführung.</p>
+            <div class="meta"><span data-en="Web app · Demo">Web-App · Beispiel</span><a class="source" href="https://github.com/AdrianArtacho/voting_results"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="teach" data-tags="ClassLog journal attendance">
+          <div class="print" aria-hidden="true">
+            <span>15</span><svg><use href="assets/figures.svg#log"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/ClassLog/">ClassLog<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Keep track of attendance, homework and notes for each lesson.">Halte Anwesenheit, Aufgaben und Notizen zu jeder Unterrichtsstunde fest.</p>
+            <div class="meta"><span data-en="Web app">Web-App</span><a class="source" href="https://github.com/AdrianArtacho/ClassLog"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="make" data-tags="Grading ">
+          <div class="print" aria-hidden="true">
+            <span>16</span><svg><use href="assets/figures.svg#grade"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/Grading/"><span data-en="Grade Calculator">Notenschlüssel</span><svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Set a pass mark and convert exam scores to grades using your own scale.">Lege die Bestehensgrenze fest und rechne Prüfungspunkte in Noten um.</p>
+            <div class="meta"><span data-en="Web app">Web-App</span><a class="source" href="https://github.com/AdrianArtacho/Grading"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="teach" data-tags="PRISM ">
+          <div class="print" aria-hidden="true">
+            <span>17</span><svg><use href="assets/figures.svg#book"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://github.com/AdrianArtacho/PRISM/blob/main/UE/Computermusik.md"><span data-en="Computer Music">Computermusik</span><svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="A look inside Vienna’s music schools, from early sound experiments to group performance.">Einblicke in den Unterricht an den Musikschulen Wien, vom ersten Klangexperiment bis zur Gruppenperformance.</p>
+            <div class="meta"><span>Text · DE</span><span data-en="Read">Lesen</span></div>
+          </div>
+        </article>
+        <article data-group="perform" data-tags="teach_deck ">
+          <div class="print" aria-hidden="true">
+            <span>18</span><svg><use href="assets/figures.svg#deck"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/teach_deck/">Distributed Practice<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Slides on remote rehearsals, SoDA and playing together at different tempos.">Folien zu verteilten Proben, SoDA und dem Zusammenspiel in unterschiedlichen Tempi.</p>
+            <div class="meta"><span>Slides</span><a class="source" href="https://github.com/AdrianArtacho/teach_deck"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="play" data-tags="teach_GroovePizza rhythmus">
+          <div class="print" aria-hidden="true">
+            <span>19</span><svg><use href="assets/figures.svg#pizza"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://github.com/AdrianArtacho/teach_GroovePizza">GroovePizza<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Build circular rhythms and connect a local version of Groove Pizza to Max via OSC.">Baue kreisförmige Rhythmen und verbinde die lokale Version über OSC mit Max.</p>
+            <div class="meta"><span>Max · OSC</span><span data-en="GitHub">GitHub</span></div>
+          </div>
+        </article>
+        <article data-group="listen" data-tags="teach_staffhero max">
+          <div class="print" aria-hidden="true">
+            <span>20</span><svg><use href="assets/figures.svg#staff"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://github.com/AdrianArtacho/teach_staffhero">StaffHero<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Send notes across a moving staff and control their timing with OSC messages.">Lass Noten über das Notensystem wandern und bestimme über OSC, wann sie erscheinen.</p>
+            <div class="meta"><span>Python · OSC</span><span data-en="GitHub">GitHub</span></div>
+          </div>
+        </article>
+        <article data-group="play" data-tags="teach_soundpuzzle soundpuzzle ableton">
+          <div class="print" aria-hidden="true">
+            <span>21</span><svg><use href="assets/figures.svg#puzzle"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://github.com/AdrianArtacho/teach_soundpuzzle">SongPuzzle<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Cut a song into fragments and put them back in order by ear.">Zerlege ein Lied in kurze Ausschnitte und bringe sie nach Gehör wieder in die richtige Reihenfolge.</p>
+            <div class="meta"><span>Max for Live</span><span data-en="GitHub">GitHub</span></div>
+          </div>
+        </article>
+        <article data-group="listen" data-tags="viewer-verovio analyse harmonielehre max">
+          <div class="print" aria-hidden="true">
+            <span>22</span><svg><use href="assets/figures.svg#analysis"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://github.com/AdrianArtacho/viewer-verovio">Harmony Viewer<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Step through a score one chord at a time and reveal Roman numerals or harmonic functions.">Gehe einen Satz Akkord für Akkord durch und blende Stufen oder Funktionen ein.</p>
+            <div class="meta"><span>Verovio · MIDI</span><span data-en="GitHub">GitHub</span></div>
+          </div>
+        </article>
+        <article data-group="play" data-tags="teach_drummachine dr3 rhythmus">
+          <div class="print" aria-hidden="true">
+            <span>23</span><svg><use href="assets/figures.svg#device"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://github.com/AdrianArtacho/teach_drummachine">DrumMachine<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Control the tempo and sound parameters of a BOSS drum machine from Ableton Live.">Steuere Tempo und Klangparameter einer BOSS Drum Machine direkt aus Ableton Live.</p>
+            <div class="meta"><span>Max for Live</span><span data-en="GitHub">GitHub</span></div>
+          </div>
+        </article>
+        <article data-group="make" data-tags="url_distribute ">
+          <div class="print" aria-hidden="true">
+            <span>24</span><svg><use href="assets/figures.svg#route"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://github.com/AdrianArtacho/url_distribute">URL Distribute<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Use one link to send participants to different activities from a CSV list.">Verteile eine Gruppe mit einem einzigen Link auf unterschiedliche Aufgaben aus einer CSV-Liste.</p>
+            <div class="meta"><span>HTML · CSV</span><span data-en="Guide">Anleitung</span></div>
+          </div>
+        </article>
+        <article data-group="make" data-tags="UrlEncode ">
+          <div class="print" aria-hidden="true">
+            <span>25</span><svg><use href="assets/figures.svg#code"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://adrianartacho.github.io/UrlEncode/">URL Encoder<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Encode a link so you can pass it to a web app as a URL parameter.">Kodiere einen Link, um ihn als Parameter an eine Web-App zu übergeben.</p>
+            <div class="meta"><span data-en="Web app">Web-App</span><a class="source" href="https://github.com/AdrianArtacho/UrlEncode"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </div>
+        </article>
+        <article data-group="make" data-tags="dpi_calculator ">
+          <div class="print" aria-hidden="true">
+            <span>26</span><svg><use href="assets/figures.svg#dpi"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://github.com/AdrianArtacho/dpi_calculator">DPI Calculator<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Check how large you can print an image at your chosen resolution.">Prüfe vor dem Druck, wie groß du ein Bild bei der gewünschten Auflösung verwenden kannst.</p>
+            <div class="meta"><span>Python</span><span data-en="GitHub">GitHub</span></div>
+          </div>
+        </article>
+        <article data-group="make" data-tags="LaTeX ">
+          <div class="print" aria-hidden="true">
+            <span>27</span><svg><use href="assets/figures.svg#book"/></svg>
+          </div>
+          <div class="info">
+            <h3><a href="https://github.com/AdrianArtacho/LaTeX">LaTeX<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+            <p data-en="Macros and utilities for typesetting your own teaching materials.">Makros und Hilfsdateien für den Satz eigener Unterrichtsmaterialien.</p>
+            <div class="meta"><span>LaTeX</span><span data-en="GitHub">GitHub</span></div>
+          </div>
+        </article>
+      </div>
+      <div id="empty" hidden>
+        <p data-en="No matches in this selection.">Keine Treffer in dieser Auswahl.</p>
+        <button type="button" data-en="Show all resources">Alle Ressourcen anzeigen</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="https://www.artacho.at/teaching/">Adrián Artacho <svg aria-hidden="true"><use href="#out"/></svg></a>
+    <a href="#top" data-en="Back to top ↑">Nach oben ↑</a>
+  </footer>
+</body>
+</html>
